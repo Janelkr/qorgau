@@ -82,7 +82,7 @@
     } catch (e) {
       S.state = 'error';
       S.error = /fetch|network|Failed|CSP|Content Security|import/i.test(String(e && e.message))
-        ? 'Не удалось скачать модель. Внутри ссылки claude.ai внешние загрузки запрещены — запустите сайт с компьютера (см. README).'
+        ? 'Не удалось скачать модель. Проверьте интернет или откройте сайт напрямую, не во встроенном окне (см. README).'
         : String(e && e.message || e);
       S.emit();
     }
