@@ -6,6 +6,9 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const Sem = window.QorgauSemantic;
   const STAGE_OF = {}; Qorgau.STAGES.forEach((s) => s.features.forEach((f) => (STAGE_OF[f] = s.title)));
+  // Метка «новое»: неделя, на которой появился признак (у SMS-признаков недели нет — это неделя 12)
+  const WEEK_OF = {}; Qorgau.FEATURES.forEach((f) => (WEEK_OF[f.id] = f.week));
+  const newTag = (f) => (f.isNew ? `<span class="tag">нед. ${WEEK_OF[f.feature || f.id] || 12}</span>` : '');
   const levelColor = (l) => (l === 'high' ? 'var(--red)' : l === 'medium' ? 'var(--amber)' : 'var(--green)');
 
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2000); }
@@ -99,7 +102,7 @@
       <div class="score"><b style="color:${color}">${r.score}</b><span class="small">из 10 — ${r.level === 'high' ? 'высокий риск' : r.level === 'medium' ? 'ниже порога' : 'риска нет'}</span></div>${meter(r.score, color)}`;
     h += '<ul class="brk">';
     if (!r.hits.length) h += `<li><span class="w zero">0</span><span class="small">Ни один признак не сработал</span></li>`;
-    r.hits.forEach((x) => { h += `<li><span class="w pos">+${x.weight}</span><span>${esc(x.hint)}${x.isNew ? '<span class="tag">нед. 12</span>' : ''}${x.feature === 'semantic' ? '<span class="tag">E5</span>' : ''}${x.spans.length && x.spans[0].end ? `<br><span class="small">${x.spans.map((s) => '«' + esc(s.text) + '»').join(', ')}</span>` : ''}</span></li>`; });
+    r.hits.forEach((x) => { h += `<li><span class="w pos">+${x.weight}</span><span>${esc(x.hint)}${newTag(x)}${x.feature === 'semantic' ? '<span class="tag">E5</span>' : ''}${x.spans.length && x.spans[0].end ? `<br><span class="small">${x.spans.map((s) => '«' + esc(s.text) + '»').join(', ')}</span>` : ''}</span></li>`; });
     r.suppressed.forEach((x) => { h += `<li><span class="w zero">0</span><span><span class="small">${esc(x.title)} — «${esc(x.text)}»</span><br><span class="small" style="color:var(--green)">${esc(x.reason)}${x.cue ? ' (сигнал: «' + esc(x.cue) + '»)' : ''}</span></span></li>`; });
     h += '</ul>';
     if (r.semantic) h += `<div class="note">E5: сходство с мошенническими ${r.semantic.fraud.toFixed(3)}, с обычными ${r.semantic.normal.toFixed(3)} (разница ${r.semantic.margin >= 0 ? '+' : ''}${r.semantic.margin.toFixed(3)}, порог ${r.semantic.threshold.toFixed(3)}). Ближайшая: «${esc(r.semantic.nearestFraud)}»</div>`;
@@ -310,12 +313,12 @@
     $('#bioRules').innerHTML = bio.groups.map((g) => `<tr><td>${esc(g.title)}</td><td>${esc(g.ex[0])}</td><td>${esc(g.ex[1])}</td></tr>`).join('');
     $('#allRules').innerHTML = Qorgau.FEATURES.map((f) => {
       const ex = f.groups.map((g) => g.ex);
-      return `<tr><td><b>${esc(f.title)}</b>${f.isNew ? '<span class="tag">нед. 12</span>' : ''}</td><td>${ex.map((e) => esc(e[0])).join('<br>')}</td><td>${ex.map((e) => esc(e[1])).join('<br>')}</td><td class="small">${esc(STAGE_OF[f.id] || '')}</td><td class="num"><b>+${f.weight}</b></td></tr>`;
+      return `<tr><td><b>${esc(f.title)}</b>${newTag(f)}</td><td>${ex.map((e) => esc(e[0])).join('<br>')}</td><td>${ex.map((e) => esc(e[1])).join('<br>')}</td><td class="small">${esc(STAGE_OF[f.id] || '')}</td><td class="num"><b>+${f.weight}</b></td></tr>`;
     }).join('')
       + `<tr><td><b>Сценарий мошенника</b><span class="tag">v13</span></td><td colspan="3" class="small">Три и больше этапов из четырёх за разговор</td><td class="num"><b>+1</b></td></tr>`
       + `<tr><td><b>Похоже по смыслу (E5)</b><span class="tag">v13</span></td><td colspan="3" class="small">Нейросеть находит близкую мошенническую фразу в базе, если включена</td><td class="num"><b>+2</b></td></tr>`;
     const smsDesc = { sms_biolink: '«пройдите видеоверификацию по ссылке», «биометриядан өтіңіз»', sms_lookalike: 'Домен с названием банка или госоргана, но не официальный: kasp1.kz, egov-kz.online', sms_short: 'bit.ly, clck.ru, tinyurl.com и другие сокращатели', sms_link: 'Любой домен, которого нет в списке официальных', sms_tld: 'Дешёвые зоны: .top, .xyz, .click, .online, .site…', sms_action: '«перейдите по ссылке», «сілтемеге өтіңіз»', sms_block: '«карта будет заблокирована», «штраф», «вы выиграли»' };
-    $('#smsRules').innerHTML = Qorgau.SMS_FEATURES.map((f) => `<tr><td><b>${esc(f.title)}</b>${f.isNew ? '<span class="tag">нед. 12</span>' : ''}</td><td>${esc(smsDesc[f.id] || '')}</td><td class="num"><b>+${f.weight}</b></td></tr>`).join('')
+    $('#smsRules').innerHTML = Qorgau.SMS_FEATURES.map((f) => `<tr><td><b>${esc(f.title)}</b>${newTag(f)}</td><td>${esc(smsDesc[f.id] || '')}</td><td class="num"><b>+${f.weight}</b></td></tr>`).join('')
       + `<tr><td colspan="3" class="small">Официальные домены не штрафуются: ${esc(Qorgau.OFFICIAL.join(', '))}. Признаки звонков тоже работают в SMS.</td></tr>`;
     $('#hot').innerHTML = Qorgau.HOTLINES.map((h) => `<div class="card"><b>${esc(h.n)}</b><span>${esc(h.t)}</span></div>`).join('');
   }
