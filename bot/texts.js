@@ -262,6 +262,9 @@ const T = {
  * Ответ на проверку. r — результат analyze(), dialog — результат analyzeDialog() или null.
  * opts.group — короткий вариант для группы; opts.extra — строки о родственнике.
  */
+// Признаки, по которым понятно, что это звонок, а не переписка или SMS
+const CALL_LIKE = new Set(['authority', 'biometric', 'remote', 'safeacc', 'loanthreat', 'relative']);
+
 function formatResult(r, { lang = 'ru', dialog = null, group = false, extra = [], heard = null, seen = null } = {}) {
   const t = T[lang], other = lang === 'kk' ? 'ru' : 'kk';
   const out = [];
@@ -288,7 +291,9 @@ function formatResult(r, { lang = 'ru', dialog = null, group = false, extra = []
     out.push('', `<b>${t.todo}</b>`);
     const list = r.advice.slice(0, group ? 1 : 2);
     list.forEach((a, i) => {
-      const first = (i === 0 && r.mode === 'call' && r.level === 'high' ? t.hangUp + ' ' : '') + a[lang];
+      // «Положите трубку» — только если похоже на звонок и совет сам не начинается с этого
+      const hang = i === 0 && r.mode === 'call' && r.level === 'high' && r.hits.some((h) => CALL_LIKE.has(h.feature)) && !/^(Положите трубку|Тұтқаны қой)/.test(a[lang]);
+      const first = (hang ? t.hangUp + ' ' : '') + a[lang];
       out.push(esc(first), `<i>${esc(a[other])}</i>`);
     });
   }

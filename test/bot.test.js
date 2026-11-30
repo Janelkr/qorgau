@@ -1,5 +1,5 @@
 'use strict';
-/* 24 сценария переписки с ботом. Telegram подменён локальным сервером (mock-telegram.js):
+/* 25 сценариев переписки с ботом. Telegram подменён локальным сервером (mock-telegram.js):
    бот работает по настоящему HTTP, через тот же цикл getUpdates, что и в бою.
    Запуск: npm test  (или node --test test/) */
 
@@ -395,4 +395,21 @@ test('24. Сообщения «от знакомого»: код на «ты» �
   const d = s.one(await s.say(privateMsg(AIGUL, '@qorgau_test_bot перейди по данной ссылке, там твое фото опубликовали))')), AIGUL.id);
   assert.match(d.text, /Очень похоже на мошенников/);
   assert.match(d.text, /«Твоё фото по ссылке»/);
+});
+
+test('25. Новое SMS в той же переписке называется своей схемой; «Положите трубку» — только для звонков и без повтора', async (t) => {
+  const s = await setup(t);
+  await s.say(privateMsg(AIGUL, 'Мама, я попал в аварию, срочно переведи деньги на эту карту.'));
+  const sms = s.one(await s.say(privateMsg(AIGUL, 'Ваша банковская карта заблокирована, в срочном порядке перейдите по ссылке www.sberbankk.ru/pay')), AIGUL.id);
+  assert.match(sms.text, /Схема: <b>Фишинговая ссылка<\/b>/);
+  assert.doesNotMatch(sms.text, /Схема: <b>«Родственник в беде»/);
+
+  await s.say(privateMsg(AIGUL, '/new'));
+  const prize = s.one(await s.say(privateMsg(AIGUL, 'Поздравляем, вы выиграли iPhone 17! Чтобы получить приз, оплатите доставку 4 900 тг.')), AIGUL.id);
+  assert.doesNotMatch(prize.text, /Положите трубку/, 'в переписке о «выигрыше» звонка нет');
+
+  await s.say(privateMsg(AIGUL, '/lang kk'));
+  await s.say(privateMsg(AIGUL, '/new'));
+  const kk = s.one(await s.say(privateMsg(AIGUL, 'Апа, апатқа түстім, тез ақша жібер')), AIGUL.id);
+  assert.equal((kk.text.match(/Тұтқаны қой/g) || []).length, 1, 'без «Тұтқаны қойыңыз. Тұтқаны қойып»');
 });

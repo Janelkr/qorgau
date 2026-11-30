@@ -156,7 +156,10 @@ function createBot(opts = {}) {
     // В личном чате смотрим на всю переписку: сообщения можно присылать по одному
     const c = addToConvo(msg.chat.id, text);
     const whole = c.lines.join('\n');
-    const { r, dialog, mode } = check(whole);
+    const { r: rAll, dialog, mode } = check(whole);
+    // Схему называем по последнему сообщению: новое SMS после «родственника в беде» — это фишинг, а не «родственник»
+    const own = c.lines.length > text.split('\n').filter((x) => x.trim()).length ? check(text).r : null;
+    const r = own && own.scenario.scheme ? { ...rAll, scenario: { ...rAll.scenario, scheme: own.scenario.scheme } } : rAll;
     c.levels.push(r.level);
     log('checked', { chat: 'private', mode, score: r.score, turns: c.levels.length });
 
