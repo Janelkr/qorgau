@@ -13,22 +13,40 @@
 <header class="top"><div class="wrap">
   <a class="logo" href="#top">qorgau</a>
   <nav>
-    <a href="#live">Живой звонок</a><a href="#check">Проверка</a>
-    <a href="#bench">Тест-стенд</a><a href="#attack">Атаки</a><a href="#help">Что делать</a>
+    <a href="#check">Проверка</a><a href="#live">Живой звонок</a><a href="#help">Что делать</a>
+    <a href="https://github.com/Janelkr/qorgau">Как устроено</a>
   </nav>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-  <div class="eyebrow">Движок v14 · правила + нейросеть E5 · RU / KZ</div>
-  <h1>Qorgau слушает звонок и предупреждает раньше, чем попросят показать лицо</h1>
-  <p>Распознаёт речь прямо во время разговора, отслеживает, по какому сценарию идёт звонок, и включает тревогу ещё до опасной просьбы. Всё работает в браузере — разговор никуда не отправляется.</p>
-  <div class="stats">
-    <div class="stat"><b id="s1">—</b><span>новых фраз про биометрию → высокий риск</span></div>
-    <div class="stat"><b id="s2">—</b><span>обычных фраз → ложная тревога</span></div>
-    <div class="stat"><b id="s3">—</b><span>устойчивость к уловкам мошенников</span></div>
-    <div class="stat"><b id="s4">—</b><span>поддельных SMS поймано</span></div>
-  </div>
+  <div class="eyebrow">Русский и казахский · бесплатно · работает в браузере</div>
+  <h1>Проверьте, не мошенники ли это</h1>
+  <p>Вставьте SMS, сообщение или слова звонящего — Qorgau покажет, похоже ли это на мошенников, и подскажет, что делать. Во время звонка можно включить микрофон. Текст никуда не отправляется.</p>
+  <div class="hero-cta"><a class="btn big light" href="#check">Проверить текст</a><a class="btn big outline" href="#live">Слушать звонок</a></div>
 </div></div>
+
+<!-- ============ ПРОВЕРКА ============ -->
+<section id="check"><div class="wrap">
+  <h2>Проверка текста</h2>
+  <p class="lead">Вставьте SMS, сообщение или то, что говорит звонящий (каждую реплику с новой строки). Ответ появляется сразу, пока вы печатаете.</p>
+  <div class="an">
+    <div class="card an-in">
+      <div class="tabs" role="tablist"><button class="on" data-mode="call">Звонок</button><button data-mode="sms">SMS</button></div>
+      <textarea id="inp"></textarea>
+      <div class="row">
+        <button class="btn" id="go">Проверить</button>
+        <button class="btn ghost" id="clr">Очистить</button>
+              </div>
+      <div class="e5bar">
+        <label class="switch"><input type="checkbox" id="e5"> Нейросеть E5 — ловит пересказы и формы на «ты»</label>
+        <span class="badge" id="e5Badge">выкл</span>
+      </div>
+      <div class="chips-h">Примеры</div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="card res" id="res"></div>
+  </div>
+</div></section>
 
 <!-- ============ ЖИВОЙ ЗВОНОК ============ -->
 <section id="live" class="dark"><div class="wrap">
@@ -62,10 +80,10 @@
 
     <div class="card live-panel">
       <div class="live-top">
-        <div class="live-score"><b id="lvScore">0</b><span>из 10</span></div>
+        <div class="live-score"><b id="lvScore">🟢</b><span id="lvVerdict">Признаков мошенничества нет</span></div>
         <div id="lvState" class="badge">ожидание</div>
       </div>
-      <div class="meter"><div class="fill" id="lvFill" style="width:0"></div><div class="thr" style="left:30%"><span>порог 3</span></div></div>
+      <div class="meter"><div class="fill" id="lvFill" style="width:0"></div></div>
       <svg class="spark" id="spark" viewBox="0 0 300 48" preserveAspectRatio="none"></svg>
       <div class="stages" id="lvStages"></div>
       <div class="early" id="lvEarly"></div>
@@ -74,104 +92,15 @@
   </div>
 </div></section>
 
-<!-- ============ ПРОВЕРКА ============ -->
-<section id="check"><div class="wrap">
-  <h2>Проверка текста</h2>
-  <p class="lead">Фраза, расшифровка разговора (каждая реплика с новой строки) или SMS. Результат пересчитывается по мере ввода.</p>
-  <div class="an">
-    <div class="card an-in">
-      <div class="tabs" role="tablist"><button class="on" data-mode="call">Звонок</button><button data-mode="sms">SMS</button></div>
-      <textarea id="inp"></textarea>
-      <div class="row">
-        <button class="btn" id="go">Проверить</button>
-        <button class="btn ghost" id="clr">Очистить</button>
-        <button class="btn ghost" id="cp">Скопировать JSON</button>
-      </div>
-      <div class="e5bar">
-        <label class="switch"><input type="checkbox" id="e5"> Нейросеть E5 — ловит пересказы и формы на «ты»</label>
-        <span class="badge" id="e5Badge">выкл</span>
-      </div>
-      <div class="chips-h">Примеры</div>
-      <div class="chips" id="chips"></div>
-    </div>
-    <div class="card res" id="res"></div>
-  </div>
-</div></section>
-
-<!-- ============ ТЕСТ-СТЕНД ============ -->
-<section id="bench"><div class="wrap">
-  <h2>Тест-стенд</h2>
-  <p class="lead">Учебный набор запускается при каждом открытии страницы. Фразы составлены вручную, поэтому результат оптимистичный. Нажмите на строку, чтобы открыть фразу в проверке.</p>
-  <div class="row" style="margin:-8px 0 16px"><button class="btn ghost" id="benchE5">Прогнать с нейросетью E5</button><span class="small" id="benchE5Note"></span></div>
-  <div class="card tbl-scroll"><table>
-    <thead><tr><th>Что считаем</th><th class="num">Неделя 10<br><span style="font-weight:400;opacity:.7">отчёт</span></th><th class="num">Неделя 11<br><span style="font-weight:400;opacity:.7">отчёт</span></th><th class="num">Правила v14<br><span style="font-weight:400;opacity:.7">этот набор</span></th><th class="num">+ E5<br><span style="font-weight:400;opacity:.7">этот набор</span></th></tr></thead>
-    <tbody id="metrics"></tbody>
-  </table></div>
-  <div class="filters" id="filters">
-    <button class="on" data-f="all">Все</button><button data-f="fail">Только ошибки</button><button data-f="bio_new">Биометрия</button><button data-f="week14">Новые сценарии</button>
-    <button data-f="base">Прошлые недели</button><button data-f="sms">SMS</button><button data-f="user">Мои фразы</button>
-  </div>
-  <div class="card tbl-scroll"><table class="cases"><thead><tr><th>Фраза</th><th>Метка</th><th class="num">Баллы</th><th>Итог</th></tr></thead><tbody id="cases"></tbody></table></div>
-  <div class="card add">
-    <b>Добавить свою фразу в набор</b>
-    <p class="small" style="margin:4px 0 12px">Фраза попадёт в метрики выше. Хранится только в этом браузере.</p>
-    <textarea id="addText" placeholder="Текст фразы или SMS"></textarea>
-    <div class="row">
-      <select id="addMode"><option value="call">Звонок</option><option value="sms">SMS</option></select>
-      <select id="addLabel"><option value="fraud">Мошенничество</option><option value="normal">Обычная фраза</option></select>
-      <button class="btn" id="addBtn">Добавить</button><button class="btn ghost" id="addClear">Удалить мои фразы</button>
-    </div>
-  </div>
-</div></section>
-
-<!-- ============ АТАКИ ============ -->
-<section id="attack" class="alt"><div class="wrap">
-  <h2>Генератор атак</h2>
-  <p class="lead">Мошенники переписывают фразы, чтобы обойти фильтры. Генератор берёт каждую мошенническую фразу из набора и переписывает её девятью приёмами, а затем проверяет, ловит ли их Qorgau. Это честная оценка вместо «10 из 10 на своих фразах».</p>
-  <div class="row" style="margin:-8px 0 18px">
-    <button class="btn" id="atkRun">Сгенерировать новые атаки</button>
-    <label class="switch"><input type="checkbox" id="atkE5"> с нейросетью E5</label>
-    <span class="small" id="atkNote"></span>
-  </div>
-  <div class="atk-top">
-    <div class="card robust"><span class="small">Устойчивость</span><b id="atkScore">—</b><div class="small" id="atkCount"></div><div class="was">Движок v12 (до доработки): 71%<br>на тех же атаках</div></div>
-    <div class="card tbl-scroll"><table><thead><tr><th>Приём мошенника</th><th>Пример</th><th class="num">Поймано</th><th style="width:160px"></th></tr></thead><tbody id="atkTable"></tbody></table></div>
-  </div>
-  <h3 class="sub">Что пропущено</h3>
-  <p class="small" style="margin-top:-6px">Это готовый список для доработки правил и обучения E5. «В набор» добавляет фразу в тест-стенд как мошенническую.</p>
-  <div class="card tbl-scroll"><table><thead><tr><th>Приём</th><th>Фраза</th><th class="num">Баллы</th><th></th></tr></thead><tbody id="atkMiss"></tbody></table></div>
-</div></section>
-
 <!-- ============ ЧТО ДЕЛАТЬ ============ -->
-<section id="help"><div class="wrap">
+<section id="help" class="alt"><div class="wrap">
   <h2>Что делать, если звонят мошенники</h2>
   <p class="lead">Положите трубку. Сами перезвоните в банк по номеру на обороте карты. Если деньги уже ушли — сразу заблокируйте карту и звоните в полицию.</p>
   <div class="hot" id="hot"></div>
   <p class="small" style="margin-top:14px">Номера: Национальный Банк РК, АРРФР, памятка BCC, сайты Halyk и Kaspi. Звонки на короткие номера бесплатны с мобильного.</p>
 </div></section>
 
-<section id="how" class="alt"><div class="wrap">
-  <h2>Как это работает</h2>
-  <div class="flow">
-    <div class="card step"><div class="n">1</div><h4>Речь → текст</h4><p>Распознавание речи браузера (RU / KZ). Каждая фраза становится репликой.</p></div>
-    <div class="card step"><div class="n">2</div><h4>Нормализация</h4><p>Регистр, «ё», латинские буквы-двойники, транслит.</p></div>
-    <div class="card step"><div class="n">3</div><h4>Правила + E5</h4><p>Шаблоны просьб, исключения (отрицание, «ты», ЦОН) и смысловое сходство нейросети.</p></div>
-    <div class="card step"><div class="n">4</div><h4>Сценарий и порог</h4><p>Баллы копятся за весь разговор. Этапы сценария дают прогноз. От 3 баллов — тревога.</p></div>
-  </div>
-  <div class="lim">
-    <div class="card"><h4>Ограничения</h4><ul>
-      <li>Просьбы на «ты» правила намеренно пропускают — их частично ловит E5.</li>
-      <li>E5 не дообучали: она сравнивает фразу с базой примеров. Порог подобран автоматически на этой же базе.</li>
-      <li>Реальных записей звонков в наборе нет, фразы составлены командой.</li></ul></div>
-    <div class="card"><h4>Использование из кода</h4>
-<pre>const r = Qorgau.analyze('Включите видеозвонок…', { mode: 'call' });
-const d = Qorgau.analyzeDialog(['реплика 1', 'реплика 2']);
-d.firstAlarm        // на какой реплике тревога
-d.final.scenario    // этапы и прогноз</pre></div>
-  </div>
-</div></section>
-
-<footer><div class="wrap">qorgau · движок v14 · данные не покидают браузер</div></footer>
+<footer><div class="wrap">qorgau · данные не покидают браузер · <a href="https://github.com/Janelkr/qorgau">код и описание правил на GitHub</a></div></footer>
 
 <div class="alarm" id="alarm"><div class="box">
   <h2>Положите трубку</h2>
@@ -184,7 +113,6 @@ d.final.scenario    // этапы и прогноз</pre></div>
 
 <script src="engine.js"></script>
 <script src="tests.js"></script>
-<script src="attack.js"></script>
 <script src="semantic.js"></script>
 <script src="app.js"></script>
 </body>

@@ -39,3 +39,10 @@ test('Пример со слайда: 5 из 10, биометрия + секре
   assert.equal(r.score, 5);
   assert.deepEqual(r.hits.map((h) => h.feature), ['biometric', 'secrecy']);
 });
+
+test('docs/RULES.md совпадает с движком (npm run docs)', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const { build } = require('../docs/build-rules.js');
+  assert.equal(fs.readFileSync(path.join(__dirname, '..', 'docs', 'RULES.md'), 'utf8'), build(), 'правила изменились — выполните npm run docs');
+});
