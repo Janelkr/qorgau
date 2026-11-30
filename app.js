@@ -303,7 +303,12 @@
 
 
 
+  /* ================= ЧТО ДЕЛАТЬ ================= */
+  function renderHelp() {
+    $('#hot').innerHTML = Qorgau.HOTLINES.map((h) => `<div class="card"><b>${esc(h.n)}</b><span>${esc(h.t)}</span></div>`).join('');
+  }
+
   /* ================= СТАРТ ================= */
-  renderChips(); liveRecalc();
+  renderChips(); renderHelp(); liveRecalc();
   $('#inp').value = EXAMPLES.call[0][1]; runCheck();
 })();
