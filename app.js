@@ -309,6 +309,7 @@
 
   /* ================= ПРАВИЛА ================= */
   function renderRules() {
+    if (!$('#allRules')) return; // раздела с таблицами правил на странице нет
     const bio = Qorgau.FEATURES.find((f) => f.id === 'biometric');
     $('#bioRules').innerHTML = bio.groups.map((g) => `<tr><td>${esc(g.title)}</td><td>${esc(g.ex[0])}</td><td>${esc(g.ex[1])}</td></tr>`).join('');
     $('#allRules').innerHTML = Qorgau.FEATURES.map((f) => {

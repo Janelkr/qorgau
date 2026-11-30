@@ -13,7 +13,7 @@
 <header class="top"><div class="wrap">
   <a class="logo" href="#top">qorgau</a>
   <nav>
-    <a href="#live">Живой звонок</a><a href="#check">Проверка</a><a href="#rules">Правила</a>
+    <a href="#live">Живой звонок</a><a href="#check">Проверка</a>
     <a href="#bench">Тест-стенд</a><a href="#attack">Атаки</a><a href="#help">Что делать</a>
   </nav>
 </div></header>
@@ -96,39 +96,6 @@
     </div>
     <div class="card res" id="res"></div>
   </div>
-</div></section>
-
-<!-- ============ ПРАВИЛА ============ -->
-<section id="rules" class="alt"><div class="wrap">
-  <h2>Какие просьбы распознаёт правило</h2>
-  <p class="lead">Признак 12-й недели. Вес — 3 балла: одна такая просьба сразу даёт высокий риск. Несколько просьб из группы считаются один раз.</p>
-  <div class="tbl-scroll"><table><thead><tr><th>Что просят</th><th>По-русски</th><th>По-казахски</th></tr></thead><tbody id="bioRules"></tbody></table></div>
-
-  <h3 class="sub">Когда правило молчит</h3>
-  <div class="grid3">
-    <div class="card exc"><h4>Совет</h4><q>Никогда не показывайте лицо в камеру по просьбе звонящего.</q><div class="out">Отрицание → это совет, тревоги нет</div><button class="btn ghost try">Проверить</button></div>
-    <div class="card exc"><h4>Близкие</h4><q>Мама, включи видеозвонок, покажу тебе внуков.</q><div class="out">Обращение на «ты» → тревоги нет</div><button class="btn ghost try">Проверить</button></div>
-    <div class="card exc"><h4>ЦОН</h4><q>Нужно пройти биометрию в ЦОНе.</q><div class="out">Нет просьбы к собеседнику → тревоги нет</div><button class="btn ghost try">Проверить</button></div>
-  </div>
-
-  <h3 class="sub">Новое в v14</h3>
-  <div class="rules3">
-    <div class="card"><h4>Новые схемы</h4><p>«Родственник в беде», «выигрыш» за предоплату, лёгкий заработок и «инвестиции», дропы, данные карты по ссылке, «скинь код, который придёт», «там твоё фото» — на русском и казахском.</p></div>
-    <div class="card"><h4>Двойники брендов</h4><p>Ссылки, подделывающие Сбер, ВТБ, Альфа, Т-Банк, Госуслуги, OLX, Kolesa, Krisha, Wildberries, Ozon и операторов: <code>sberbankk.ru</code>, <code>olx-dostavka.site</code>.</p></div>
-    <div class="card"><h4>Telegram-бот</h4><p>Следит за всей перепиской (🟢 → 🟡 → 🔴), читает скриншоты и записи разговоров бесплатно на своём компьютере, предупреждает доверенного родственника.</p></div>
-  </div>
-
-  <h3 class="sub">Добавлено в v13</h3>
-  <div class="rules3">
-    <div class="card"><h4>Сценарий разговора</h4><p>Четыре этапа: представились → напугали → давят → просят действие. Три этапа подряд дают +1 и прогноз следующего шага — тревога включается раньше опасной просьбы.</p></div>
-    <div class="card"><h4>Обходные формулировки</h4><p>«Вам нужно показать лицо», «не могли бы вы включить видео», обратный порядок слов, «видео-звонок», «звонок по видео».</p></div>
-    <div class="card"><h4>Подмена букв и транслит</h4><p>Латинская «o» вместо русской, «pokazhite litso v kameru» — текст приводится к кириллице и проверяется заново.</p></div>
-  </div>
-
-  <h3 class="sub">Все признаки риска</h3>
-  <div class="tbl-scroll"><table><thead><tr><th>Признак</th><th>Пример (RU)</th><th>Пример (KZ)</th><th>Этап</th><th class="num">Вес</th></tr></thead><tbody id="allRules"></tbody></table></div>
-  <h3 class="sub">Дополнительные признаки для SMS</h3>
-  <div class="tbl-scroll"><table><thead><tr><th>Признак</th><th>Что проверяется</th><th class="num">Вес</th></tr></thead><tbody id="smsRules"></tbody></table></div>
 </div></section>
 
 <!-- ============ ТЕСТ-СТЕНД ============ -->
