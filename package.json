@@ -1,0 +1,16 @@
+{
+  "name": "qorgau",
+  "version": "14.0.0",
+  "description": "Qorgau — защита от мошеннических звонков и SMS (RU / KZ): сайт и Telegram-бот на одном движке",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "engine.js",
+  "scripts": {
+    "bot": "node bot/bot.js",
+    "test": "node --test test/*.test.js",
+    "check": "node run.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
