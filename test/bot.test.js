@@ -426,7 +426,7 @@ test('26. Нейросеть E5 — второе мнение: добавляе�
     },
   };
   const s = await setup(t, { semantic });
-  const a = s.one(await s.say(privateMsg(AIGUL, 'Будьте добры, озвучьте цифры, что пришли вам минуту назад')), AIGUL.id);
+  const a = s.one(await s.say(privateMsg(AIGUL, 'Будьте добры, огласите цифры, что пришли вам минуту назад')), AIGUL.id);
   assert.match(a.text, /нейросеть: похоже на «Скажите, какие цифры пришли/);
   assert.match(a.text, /Будьте внимательны/, 'одна нейросеть — предупреждение, не тревога');
 
