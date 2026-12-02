@@ -10,7 +10,7 @@
   const ICON = { high: '🔴', medium: '🟡', none: '🟢' };
   const levelColor = (l) => (l === 'high' ? 'var(--red)' : l === 'medium' ? 'var(--amber)' : 'var(--green)');
 
-  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2000); }
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), Math.max(2000, msg.length * 60)); }
 
   /* ================= E5 ================= */
   const e5Bank = () => QorgauTests.CALLS.map((c) => ({ text: c.text, label: c.label }));
@@ -228,6 +228,13 @@
   // --- микрофон ---
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { $('#micNote').textContent = 'Этот браузер не умеет распознавать речь. Откройте сайт в Chrome или Safari — или запустите демо-звонок.'; }
+  // На iPhone все браузеры (и Chrome тоже) распознают речь движком Apple — казахского в нём нет
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const KK_UNSUPPORTED = IOS
+    ? 'На iPhone браузер не распознаёт казахскую речь. Выберите русский, откройте сайт на Android или компьютере в Chrome — или отправьте запись разговора Telegram-боту.'
+    : 'Этот браузер не распознаёт казахскую речь. Откройте сайт в Chrome или выберите русский.';
+  const micNoteText = $('#micNote').textContent;
+  function kkNote() { if (SR && IOS) $('#micNote').textContent = $('#lang').value === 'kk-KZ' ? KK_UNSUPPORTED : micNoteText; }
   function startMic() {
     if (!SR) { toast('Распознавание речи недоступно в этом браузере'); return; }
     stopDemo();
@@ -242,6 +249,7 @@
       live.interim = interim; liveRecalc();
     };
     rec.onerror = (e) => {
+      if (rec.lang === 'kk-KZ' && (e.error === 'service-not-allowed' || e.error === 'language-not-supported')) { toast(KK_UNSUPPORTED); stopMic(); return; }
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { toast('Нет доступа к микрофону. Разрешите его в настройках браузера или откройте сайт напрямую, не во встроенном окне.'); stopMic(); }
       else if (e.error === 'audio-capture') { toast('Микрофон занят — скорее всего, идёт звонок на этом же телефоне. Откройте сайт на другом устройстве и включите громкую связь.'); stopMic(); }
       else if (e.error === 'language-not-supported') { toast('Браузер не поддерживает распознавание этого языка'); stopMic(); }
@@ -259,8 +267,10 @@
   $('#micBtn').onclick = () => (live.listening ? (stopMic(), liveRecalc()) : startMic());
   // язык: запоминаем выбор и сразу переключаем распознавание, если микрофон уже слушает
   try { const saved = localStorage.getItem('qorgau-lang'); if (saved) $('#lang').value = saved; } catch (e) {}
+  kkNote();
   $('#lang').onchange = () => {
     try { localStorage.setItem('qorgau-lang', $('#lang').value); } catch (e) {}
+    kkNote();
     if (live.listening) { stopMic(); startMic(); toast($('#lang').value === 'kk-KZ' ? 'Енді қазақша тыңдаймын' : 'Теперь слушаю по-русски'); }
   };
 
