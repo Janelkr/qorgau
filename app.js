@@ -246,7 +246,7 @@
       else if (e.error === 'audio-capture') { toast('Микрофон занят — скорее всего, идёт звонок на этом же телефоне. Откройте сайт на другом устройстве и включите громкую связь.'); stopMic(); }
       else if (e.error === 'language-not-supported') { toast('Браузер не поддерживает распознавание этого языка'); stopMic(); }
     };
-    rec.onend = () => { if (live.listening) { try { rec.start(); } catch (e) {} } };
+    rec.onend = () => { if (live.listening && live.rec === rec) { try { rec.start(); } catch (e) {} } };
     try { rec.start(); } catch (e) { toast('Не удалось включить микрофон'); return; }
     live.rec = rec; live.listening = true;
     $('#micBtn').textContent = '■ Остановить'; liveRecalc();
@@ -257,6 +257,12 @@
     $('#micBtn').textContent = '● Слушать';
   }
   $('#micBtn').onclick = () => (live.listening ? (stopMic(), liveRecalc()) : startMic());
+  // язык: запоминаем выбор и сразу переключаем распознавание, если микрофон уже слушает
+  try { const saved = localStorage.getItem('qorgau-lang'); if (saved) $('#lang').value = saved; } catch (e) {}
+  $('#lang').onchange = () => {
+    try { localStorage.setItem('qorgau-lang', $('#lang').value); } catch (e) {}
+    if (live.listening) { stopMic(); startMic(); toast($('#lang').value === 'kk-KZ' ? 'Енді қазақша тыңдаймын' : 'Теперь слушаю по-русски'); }
+  };
 
   // --- демо ---
   function voiceFor(lang) { try { return speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2))); } catch (e) { return null; } }
