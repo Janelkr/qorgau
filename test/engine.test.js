@@ -17,12 +17,12 @@ test('Учебный набор: биометрия 10/10, 0/7 ложных', ()
   assert.equal(count(bio, 'normal', true), 0);
 });
 
-test('Учебный набор: звонки 54/54, 0/40 ложных; SMS 18/18, 0 ложных', () => {
+test('Учебный набор: звонки 57/57, 0/42 ложных; SMS 18/18, 0 ложных', () => {
   const calls = run(T.CALLS, 'call');
-  assert.equal(count(calls, 'fraud', true), 54);
-  assert.equal(calls.filter((x) => x.c.label === 'fraud').length, 54);
+  assert.equal(count(calls, 'fraud', true), 57);
+  assert.equal(calls.filter((x) => x.c.label === 'fraud').length, 57);
   assert.equal(count(calls, 'normal', true), 0);
-  assert.equal(calls.filter((x) => x.c.label === 'normal').length, 40);
+  assert.equal(calls.filter((x) => x.c.label === 'normal').length, 42);
   const sms = run(T.SMS, 'sms');
   assert.equal(count(sms, 'fraud', true), 18);
   assert.equal(count(sms, 'normal', true), 0);

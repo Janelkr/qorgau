@@ -108,6 +108,11 @@
     { set: 'week14', label: 'normal', lang: 'ru', case: 'Совет', text: 'Код который придёт по SMS никому не говорите — это мошенники' },
     { set: 'week14', label: 'normal', lang: 'ru', case: 'Близкие', text: 'Фото с утренника по ссылке в группе' },
     { set: 'week14', label: 'normal', lang: 'ru', case: 'Близкие', text: 'Твое фото получилось очень красивым' },
+    { set: 'week14', label: 'fraud', lang: 'kk', text: 'Мен банктен хабарласып тұрмын. Сізге қазір код келеді, соны маған жіберіңіз.' },
+    { set: 'week14', label: 'fraud', lang: 'kk', text: 'Kaspi-ден алаңдатып тұрмыз, код жібер тез.' },
+    { set: 'week14', label: 'fraud', lang: 'kk', text: 'Мен банк қызметкерімін. Камерамен бетіңізді көрсетіңіз.' },
+    { set: 'week14', label: 'normal', lang: 'kk', case: 'Близкие', text: 'Мама, банкке барып тұрмын, кейін хабарласамын.' },
+    { set: 'week14', label: 'normal', lang: 'kk', case: 'Близкие', text: 'Саған смс келді ме? Мен жіберген едім.' },
   ];
 
   const SMS = [
