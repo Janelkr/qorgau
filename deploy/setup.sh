@@ -38,6 +38,9 @@ if ! grep -qE '^TELEGRAM_BOT_TOKEN=.+' .env 2>/dev/null; then
   exit 1
 fi
 
+echo "==> Нейросеть E5 (библиотека; модель ~120 МБ скачается при первом запуске бота)"
+npm install --no-audit --no-fund --loglevel=error
+
 echo "==> Тесты"
 npm test >/dev/null && echo "все тесты прошли"
 

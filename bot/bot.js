@@ -22,6 +22,7 @@ const { T, esc, cut, pickLang, formatResult, signsList } = require('./texts.js')
 const { createTranscriber, createImageReader } = require('./voice.js');
 const { createLocalTranscriber, createLocalImageReader } = require('./local.js');
 const { loadEnv } = require('./env.js');
+const { createSemantic } = require('./semantic.js');
 
 const MAX_TEXT = 4000;                     // длиннее Telegram всё равно не пропустит
 const CHECK_TTL_MS = 24 * 60 * 60 * 1000;  // текст для кнопок отзыва живёт только в памяти, не дольше суток
@@ -53,6 +54,17 @@ function check(text) {
     return { r: dialog.final, dialog, mode };
   }
   return { r: Qorgau.analyze(text, { mode }), dialog: null, mode };
+}
+
+/** Правила + второе мнение нейросети E5. Нейросеть спрашиваем, только если правила не подняли тревогу,
+    и только про последнее сообщение: длинная переписка размывает смысл. Без модели — одни правила. */
+async function checkWithSemantic(text, latest, semantic, log) {
+  const base = check(text);
+  if (!semantic || semantic.state !== 'ready' || base.r.alarm) return base;
+  let s = null;
+  try { s = await semantic.score(latest); } catch (e) { log('semantic_failed', { error: e.message }); }
+  if (!s || !s.hit) return base;
+  return { ...base, r: Qorgau.analyze(text, { mode: base.mode, extraHits: [s.hit] }) };
 }
 
 function createBot(opts = {}) {
@@ -146,7 +158,7 @@ function createBot(opts = {}) {
     const lang = pickLang(store.getLang(msg.chat.id), text, msg.from && msg.from.language_code);
 
     if (group) { // в группе каждое сообщение отдельно и молчим, пока всё спокойно
-      const { r, dialog, mode } = check(text);
+      const { r, dialog, mode } = await checkWithSemantic(text, text, opts.semantic, log);
       log('checked', { chat: 'group', mode, score: r.score });
       if (!r.alarm) return;
       const id = remember({ chatId: msg.chat.id, text, mode, score: r.score, level: r.level, features: r.hits.map((h) => h.feature), lang, chat: 'group' });
@@ -156,7 +168,7 @@ function createBot(opts = {}) {
     // В личном чате смотрим на всю переписку: сообщения можно присылать по одному
     const c = addToConvo(msg.chat.id, text);
     const whole = c.lines.join('\n');
-    const { r: rAll, dialog, mode } = check(whole);
+    const { r: rAll, dialog, mode } = await checkWithSemantic(whole, text, opts.semantic, log);
     // Схему называем по последнему сообщению: новое SMS после «родственника в беде» — это фишинг, а не «родственник»
     const own = c.lines.length > text.split('\n').filter((x) => x.trim()).length ? check(text).r : null;
     const r = own && own.scenario.scheme ? { ...rAll, scenario: { ...rAll.scenario, scheme: own.scenario.scheme } } : rAll;
@@ -395,7 +407,7 @@ function createBot(opts = {}) {
     }
     running = true;
     abort = new AbortController();
-    log('started', { bot: me.username, voice: engineOf(transcribe, opts.transcribe), screenshots: engineOf(readImage, opts.readImage) });
+    log('started', { bot: me.username, voice: engineOf(transcribe, opts.transcribe), screenshots: engineOf(readImage, opts.readImage), semantic: opts.semantic ? 'e5' : false });
     loop = poll().catch((e) => { log('fatal', { error: e.message }); if (opts.onFatal) opts.onFatal(e); });
     return me;
   }
@@ -434,6 +446,8 @@ if (require.main === module) {
       transcribe: createLocalTranscriber({ model: env.WHISPER_MODEL ? path.resolve(env.WHISPER_MODEL) : undefined, lang: env.WHISPER_LANG || undefined }),
       readImage: createLocalImageReader({ tessdataDir: env.TESSDATA_DIR ? path.resolve(env.TESSDATA_DIR) : undefined }),
     }),
+    // Нейросеть E5 — второе мнение к правилам; модель скачается при первом запуске (~120 МБ в models/transformers)
+    semantic: env.SEMANTIC === 'off' ? null : createSemantic({ log: defaultLog }),
     onFatal: (e) => { console.error(e.message); process.exit(1); },
   });
   bot.start().catch((e) => { console.error('Не удалось запустить бота:', e.message); process.exit(1); });

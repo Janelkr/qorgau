@@ -1,5 +1,5 @@
 'use strict';
-/* 25 сценариев переписки с ботом. Telegram подменён локальным сервером (mock-telegram.js):
+/* 26 сценариев переписки с ботом. Telegram подменён локальным сервером (mock-telegram.js):
    бот работает по настоящему HTTP, через тот же цикл getUpdates, что и в бою.
    Запуск: npm test  (или node --test test/) */
 
@@ -19,13 +19,13 @@ const DANGER = 'Включите видеозвонок и покажите ли
 const MIN = 60 * 1000;
 
 /** Поднимает имитацию Telegram и бота. Возвращает помощников для сценария. */
-async function setup(t, { dataDir, transcript, ocr, withVoiceKey = false } = {}) {
+async function setup(t, { dataDir, transcript, ocr, withVoiceKey = false, semantic } = {}) {
   const tg = createMockTelegram({ transcript, ocr });
   await tg.start();
   const dir = dataDir || fs.mkdtempSync(path.join(os.tmpdir(), 'qorgau-'));
   const clock = { t: Date.UTC(2026, 10, 27, 10, 0, 0) };
   const bot = createBot({
-    token: tg.token, apiBase: tg.url, dataDir: dir, now: () => clock.t, log: () => {}, pollTimeout: 1,
+    token: tg.token, apiBase: tg.url, dataDir: dir, now: () => clock.t, log: () => {}, pollTimeout: 1, semantic,
     ...(withVoiceKey ? { openaiKey: 'test-openai-key', openaiBase: `${tg.url}/openai` } : {}),
   });
   await bot.start();
@@ -412,4 +412,31 @@ test('25. Новое SMS в той же переписке называется 
   await s.say(privateMsg(AIGUL, '/new'));
   const kk = s.one(await s.say(privateMsg(AIGUL, 'Апа, апатқа түстім, тез ақша жібер')), AIGUL.id);
   assert.equal((kk.text.match(/Тұтқаны қой/g) || []).length, 1, 'без «Тұтқаны қойыңыз. Тұтқаны қойып»');
+});
+
+test('26. Нейросеть E5 — второе мнение: добавляет признак, когда правила молчат; при тревоге правил её не спрашивают', async (t) => {
+  const asked = [];
+  // Имитация готовой нейросети: «узнаёт» пересказ просьбы о коде, остальное считает обычным
+  const semantic = {
+    state: 'ready',
+    async score(text) {
+      asked.push(text);
+      const fires = /цифр\S* .*пришл|пришл\S* .*цифр/i.test(text);
+      return { fires, hit: fires ? { feature: 'semantic', title: 'По смыслу похоже на мошенническую фразу (E5)', hint: 'нейросеть: похоже на «Скажите, какие цифры пришли вам в сообщении.»', weight: 2, spans: [] } : null };
+    },
+  };
+  const s = await setup(t, { semantic });
+  const a = s.one(await s.say(privateMsg(AIGUL, 'Будьте добры, озвучьте цифры, что пришли вам минуту назад')), AIGUL.id);
+  assert.match(a.text, /нейросеть: похоже на «Скажите, какие цифры пришли/);
+  assert.match(a.text, /Будьте внимательны/, 'одна нейросеть — предупреждение, не тревога');
+
+  await s.say(privateMsg(AIGUL, '/new'));
+  asked.length = 0;
+  const b = s.one(await s.say(privateMsg(AIGUL, DANGER)), AIGUL.id);
+  assert.match(b.text, /Очень похоже на мошенников/);
+  assert.equal(asked.length, 0, 'правила уже подняли тревогу — нейросеть не нужна');
+
+  await s.say(privateMsg(AIGUL, '/new'));
+  const c = s.one(await s.say(privateMsg(AIGUL, 'Купи хлеба по дороге.')), AIGUL.id);
+  assert.match(c.text, /Признаков мошенничества не нашёл/);
 });
