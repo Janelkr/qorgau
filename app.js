@@ -243,6 +243,7 @@
     };
     rec.onerror = (e) => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { toast('Нет доступа к микрофону. Разрешите его в настройках браузера или откройте сайт напрямую, не во встроенном окне.'); stopMic(); }
+      else if (e.error === 'audio-capture') { toast('Микрофон занят — скорее всего, идёт звонок на этом же телефоне. Откройте сайт на другом устройстве и включите громкую связь.'); stopMic(); }
       else if (e.error === 'language-not-supported') { toast('Браузер не поддерживает распознавание этого языка'); stopMic(); }
     };
     rec.onend = () => { if (live.listening) { try { rec.start(); } catch (e) {} } };
