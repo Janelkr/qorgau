@@ -215,3 +215,10 @@ footer{background:var(--navy);color:#9fb0d0;padding:28px 0;font-size:13px}
 .btn.outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)} .btn.outline:hover{background:rgba(255,255,255,.08)}
 .live-score span{display:block;margin:6px 0 0}
 footer a{color:inherit}
+
+/* переключатель языка интерфейса */
+.uilang{display:inline-flex;margin-left:-12px;flex-shrink:0;border:1px solid rgba(255,255,255,.25);border-radius:8px;overflow:hidden;vertical-align:middle}
+.uilang button{background:none;border:0;color:#c8d0e0;font:600 13px/1 Inter,sans-serif;padding:7px 10px;cursor:pointer}
+.uilang button.on{background:#fff;color:#14213d}
+.ui-kk .alarm p.ru{display:none}
+@media (max-width:900px){.uilang{margin-left:auto}}

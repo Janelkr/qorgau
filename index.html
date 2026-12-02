@@ -13,35 +13,36 @@
 <header class="top"><div class="wrap">
   <a class="logo" href="#top">qorgau</a>
   <nav>
-    <a href="#check">Проверка</a><a href="#live">Живой звонок</a><a href="#help">Что делать</a>
-    <a href="https://github.com/Janelkr/qorgau">Как устроено</a>
+    <a href="#check" data-i18n="navCheck">Проверка</a><a href="#live" data-i18n="navLive">Живой звонок</a><a href="#help" data-i18n="navHelp">Что делать</a>
+    <a href="https://github.com/Janelkr/qorgau" data-i18n="navHow">Как устроено</a>
   </nav>
+  <span class="uilang" role="group" aria-label="Язык интерфейса / Интерфейс тілі"><button data-ui="ru" class="on">RU</button><button data-ui="kk">ҚАЗ</button></span>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-  <div class="eyebrow">Русский и казахский · бесплатно · работает в браузере</div>
-  <h1>Проверьте, не мошенники ли это</h1>
-  <p>Вставьте SMS, сообщение или слова звонящего — Qorgau покажет, похоже ли это на мошенников, и подскажет, что делать. Во время звонка можно включить микрофон. Текст никуда не отправляется.</p>
-  <div class="hero-cta"><a class="btn big light" href="#check">Проверить текст</a><a class="btn big outline" href="#live">Слушать звонок</a></div>
+  <div class="eyebrow" data-i18n="eyebrow">Русский и казахский · бесплатно · работает в браузере</div>
+  <h1 data-i18n="h1">Проверьте, не мошенники ли это</h1>
+  <p data-i18n="heroP">Вставьте SMS, сообщение или слова звонящего — Qorgau покажет, похоже ли это на мошенников, и подскажет, что делать. Во время звонка можно включить микрофон. Текст никуда не отправляется.</p>
+  <div class="hero-cta"><a class="btn big light" href="#check" data-i18n="ctaCheck">Проверить текст</a><a class="btn big outline" href="#live" data-i18n="ctaLive">Слушать звонок</a></div>
 </div></div>
 
 <!-- ============ ПРОВЕРКА ============ -->
 <section id="check"><div class="wrap">
-  <h2>Проверка текста</h2>
-  <p class="lead">Вставьте SMS, сообщение или то, что говорит звонящий (каждую реплику с новой строки). Ответ появляется сразу, пока вы печатаете.</p>
+  <h2 data-i18n="checkH">Проверка текста</h2>
+  <p class="lead" data-i18n="checkLead">Вставьте SMS, сообщение или то, что говорит звонящий (каждую реплику с новой строки). Ответ появляется сразу, пока вы печатаете.</p>
   <div class="an">
     <div class="card an-in">
-      <div class="tabs" role="tablist"><button class="on" data-mode="call">Звонок</button><button data-mode="sms">SMS</button></div>
+      <div class="tabs" role="tablist"><button class="on" data-mode="call" data-i18n="tabCall">Звонок</button><button data-mode="sms" data-i18n="tabSms">SMS</button></div>
       <textarea id="inp"></textarea>
       <div class="row">
-        <button class="btn" id="go">Проверить</button>
-        <button class="btn ghost" id="clr">Очистить</button>
-              </div>
+        <button class="btn" id="go" data-i18n="go">Проверить</button>
+        <button class="btn ghost" id="clr" data-i18n="clr">Очистить</button>
+      </div>
       <div class="e5bar">
-        <label class="switch"><input type="checkbox" id="e5"> Нейросеть E5 — ловит пересказы и формы на «ты»</label>
+        <label class="switch"><input type="checkbox" id="e5"> <span data-i18n="e5Label">Нейросеть E5 — ловит пересказы и формы на «ты»</span></label>
         <span class="badge" id="e5Badge">выкл</span>
       </div>
-      <div class="chips-h">Примеры</div>
+      <div class="chips-h" data-i18n="examples">Примеры</div>
       <div class="chips" id="chips"></div>
     </div>
     <div class="card res" id="res"></div>
@@ -50,32 +51,32 @@
 
 <!-- ============ ЖИВОЙ ЗВОНОК ============ -->
 <section id="live" class="dark"><div class="wrap">
-  <h2>Живой звонок</h2>
-  <p class="lead">Откройте сайт на <b>другом</b> устройстве — ноутбуке или втором телефоне, включите громкую связь на телефоне, где идёт звонок, и нажмите «Слушать». На том же телефоне не получится: во время звонка микрофон занят разговором. Можно также запустить демо-звонок.</p>
+  <h2 data-i18n="liveH">Живой звонок</h2>
+  <p class="lead" data-i18n="liveLead">Откройте сайт на <b>другом</b> устройстве — ноутбуке или втором телефоне, включите громкую связь на телефоне, где идёт звонок, и нажмите «Слушать». На том же телефоне не получится: во время звонка микрофон занят разговором. Можно также запустить демо-звонок.</p>
   <div class="live">
     <div class="card live-ctl">
-      <h3>Микрофон</h3>
+      <h3 data-i18n="micH">Микрофон</h3>
       <div class="row">
         <select id="lang"><option value="ru-RU">Русский</option><option value="kk-KZ">Қазақша</option></select>
         <button class="btn big rec" id="micBtn">● Слушать</button>
       </div>
-      <p class="small" id="micNote" style="color:#9fb0d0;margin:10px 0 0">Нужен Chrome или Safari. Браузер спросит доступ к микрофону. Слушать звонок можно только с другого устройства. Запись разговора можно потом отправить Telegram-боту.</p>
+      <p class="small" id="micNote" data-i18n="micNote" style="color:#9fb0d0;margin:10px 0 0">Нужен Chrome или Safari. Браузер спросит доступ к микрофону. Слушать звонок можно только с другого устройства. Запись разговора можно потом отправить Telegram-боту.</p>
 
-      <h3 style="margin-top:26px">Демо-звонок</h3>
+      <h3 style="margin-top:26px" data-i18n="demoH">Демо-звонок</h3>
       <div class="row">
         <select id="demoSel">
-          <option value="ru">Мошенник: «защитите счёт» (RU)</option>
-          <option value="kk">Мошенник: биометрия (KZ)</option>
-          <option value="mom">Обычный звонок: мама и внуки</option>
+          <option value="ru" data-i18n="demoRu">Мошенник: «защитите счёт» (RU)</option>
+          <option value="kk" data-i18n="demoKk">Мошенник: биометрия (KZ)</option>
+          <option value="mom" data-i18n="demoMom">Обычный звонок: мама и внуки</option>
         </select>
       </div>
       <div class="row">
         <button class="btn big light" id="demoBtn">▶ Запустить демо</button>
-        <button class="btn ghost" id="liveReset">Сбросить</button>
+        <button class="btn ghost" id="liveReset" data-i18n="reset">Сбросить</button>
       </div>
-      <div class="row"><label class="switch"><input type="checkbox" id="speak" checked> Озвучивать реплики голосом</label></div>
-      <div class="row"><label class="switch"><input type="checkbox" id="sound" checked> Звуковой сигнал тревоги</label></div>
-      <div class="row"><label class="switch"><input type="checkbox" id="liveE5"> Нейросеть E5 <span class="badge" id="e5LiveBadge">выкл</span></label></div>
+      <div class="row"><label class="switch"><input type="checkbox" id="speak" checked> <span data-i18n="speak">Озвучивать реплики голосом</span></label></div>
+      <div class="row"><label class="switch"><input type="checkbox" id="sound" checked> <span data-i18n="sound">Звуковой сигнал тревоги</span></label></div>
+      <div class="row"><label class="switch"><input type="checkbox" id="liveE5"> <span data-i18n="liveE5">Нейросеть E5</span> <span class="badge" id="e5LiveBadge">выкл</span></label></div>
     </div>
 
     <div class="card live-panel">
@@ -87,31 +88,32 @@
       <svg class="spark" id="spark" viewBox="0 0 300 48" preserveAspectRatio="none"></svg>
       <div class="stages" id="lvStages"></div>
       <div class="early" id="lvEarly"></div>
-      <div class="feed" id="feed"><div class="empty" id="feedEmpty">Здесь появится расшифровка разговора</div></div>
+      <div class="feed" id="feed"><div class="empty" id="feedEmpty" data-i18n="feedEmpty">Здесь появится расшифровка разговора</div></div>
     </div>
   </div>
 </div></section>
 
 <!-- ============ ЧТО ДЕЛАТЬ ============ -->
 <section id="help" class="alt"><div class="wrap">
-  <h2>Что делать, если звонят мошенники</h2>
-  <p class="lead">Положите трубку. Сами перезвоните в банк по номеру на обороте карты. Если деньги уже ушли — сразу заблокируйте карту и звоните в полицию.</p>
+  <h2 data-i18n="helpH">Что делать, если звонят мошенники</h2>
+  <p class="lead" data-i18n="helpLead">Положите трубку. Сами перезвоните в банк по номеру на обороте карты. Если деньги уже ушли — сразу заблокируйте карту и звоните в полицию.</p>
   <div class="hot" id="hot"></div>
-  <p class="small" style="margin-top:14px">Номера: Национальный Банк РК, АРРФР, памятка BCC, сайты Halyk и Kaspi. Звонки на короткие номера бесплатны с мобильного.</p>
+  <p class="small" style="margin-top:14px" data-i18n="helpSmall">Номера: Национальный Банк РК, АРРФР, памятка BCC, сайты Halyk и Kaspi. Звонки на короткие номера бесплатны с мобильного.</p>
 </div></section>
 
-<footer><div class="wrap">qorgau · данные не покидают браузер · <a href="https://github.com/Janelkr/qorgau">код и описание правил на GitHub</a></div></footer>
+<footer><div class="wrap" data-i18n="footer">qorgau · данные не покидают браузер · <a href="https://github.com/Janelkr/qorgau">код и описание правил на GitHub</a></div></footer>
 
 <div class="alarm" id="alarm"><div class="box">
-  <h2>Положите трубку</h2>
-  <p>Это похоже на мошенников. Банк никогда не просит показать лицо, назвать код или перевести деньги.</p>
+  <h2 data-i18n="alarmH">Положите трубку</h2>
+  <p class="ru">Это похоже на мошенников. Банк никогда не просит показать лицо, назвать код или перевести деньги.</p>
   <p class="kk">Тұтқаны қойыңыз. Банк ешқашан бетіңізді көрсетуді, кодты айтуды немесе ақша аударуды сұрамайды.</p>
   <div class="why" id="alarmWhy"></div>
-  <button class="btn" id="alarmOk">Я положил трубку</button>
+  <button class="btn" id="alarmOk" data-i18n="alarmOk">Я положил трубку</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script src="engine.js"></script>
+<script src="lang.js"></script>
 <script src="tests.js"></script>
 <script src="semantic.js"></script>
 <script src="app.js"></script>
