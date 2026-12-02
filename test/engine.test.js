@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const Q = require('../engine.js');
 const T = require('../tests.js');
 const A = require('../attack.js');
+const V = require('./variants.js');
 
 const run = (list, mode) => list.map((c) => ({ c, r: Q.analyze(c.text, { mode }) }));
 const count = (rows, label, alarm) => rows.filter((x) => x.c.label === label && x.r.alarm === alarm).length;
@@ -45,4 +46,15 @@ test('docs/RULES.md совпадает с движком (npm run docs)', () => 
   const path = require('path');
   const { build } = require('../docs/build-rules.js');
   assert.equal(fs.readFileSync(path.join(__dirname, '..', 'docs', 'RULES.md'), 'utf8'), build(), 'правила изменились — выполните npm run docs');
+});
+
+test('Вариации: каждая просьба мошенника разными словами (RU/KZ, на «вы» и на «ты») — тревога; похожие обычные фразы — нет', () => {
+  for (const [scheme, list] of Object.entries(V.FRAUD)) {
+    for (const text of list) {
+      const r = Q.analyze(text);
+      if (V.WARN_ONLY.has(scheme)) assert.notEqual(r.level, 'none', `${scheme}: «${text}» — нет даже предупреждения`);
+      else assert.ok(r.alarm, `${scheme}: «${text}» — нет тревоги (${r.level})`);
+    }
+  }
+  for (const text of V.NORMAL) assert.ok(!Q.analyze(text).alarm, `ложная тревога: «${text}»`);
 });
